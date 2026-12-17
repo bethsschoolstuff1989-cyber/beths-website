@@ -1,0 +1,6 @@
+{
+  "name": "Beth's Portfolio",
+  "description": "Visual communication and motion design portfolio for Elizabeth 'Beth' Tong.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
