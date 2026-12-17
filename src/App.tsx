@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AllProjectsPage } from './components/AllProjectsPage';
 import { CpfProjectPage } from './components/CpfProjectPage';
 import { HomePage } from './components/HomePage';
@@ -27,16 +27,14 @@ import {
   parseLocationState,
   resolveNavAction,
 } from './utils/navigation';
+import { SmoothScrollController, createSmoothScrollController } from './utils/smoothScroll';
 
-function scrollToSection(sectionId: HomeSection, behavior: ScrollBehavior = 'smooth') {
-  if (sectionId === 'home') {
-    window.scrollTo({ top: 0, behavior });
-    return;
-  }
+function getSectionTargetY(sectionId: HomeSection): number {
+  if (sectionId === 'home') return 0;
   const el = document.getElementById(sectionId);
-  if (el) {
-    el.scrollIntoView({ behavior, block: 'start' });
-  }
+  if (!el) return 0;
+  const scrollMarginTop = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+  return Math.max(0, window.scrollY + el.getBoundingClientRect().top - scrollMarginTop);
 }
 
 export default function App() {
@@ -46,6 +44,44 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState<boolean>(() =>
     isNavbarScrolled(window.scrollY)
   );
+  const smoothScrollRef = useRef<SmoothScrollController | null>(null);
+
+  // Initialize global CraveFX-style eased momentum scrolling (rAF + 0.08 lerp)
+  useEffect(() => {
+    const controller = createSmoothScrollController();
+    smoothScrollRef.current = controller;
+    return () => {
+      controller.destroy();
+      if (smoothScrollRef.current === controller) {
+        smoothScrollRef.current = null;
+      }
+    };
+  }, []);
+
+  const scrollToSection = useCallback(
+    (sectionId: HomeSection, smooth = true) => {
+      const targetY = getSectionTargetY(sectionId);
+      const controller = smoothScrollRef.current;
+      if (controller) {
+        if (smooth) {
+          controller.scrollToY(targetY);
+        } else {
+          controller.jumpToY(targetY);
+        }
+        return;
+      }
+      window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+    },
+    []
+  );
+
+  const jumpToTop = useCallback(() => {
+    if (smoothScrollRef.current) {
+      smoothScrollRef.current.jumpToY(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
 
   // Track scroll depth to toggle sticky glass navbar background
   useEffect(() => {
@@ -71,29 +107,29 @@ export default function App() {
         next.page === 'seng' ||
         next.page === 'cpf'
       ) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        jumpToTop();
         setPendingSection(null);
       } else if (next.section) {
         setPendingSection(next.section);
       } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        jumpToTop();
         setPendingSection(null);
       }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [jumpToTop]);
 
   // Execute deferred scroll after switching back from subpages to Home
   useEffect(() => {
     if (currentPage === 'home' && pendingSection) {
       const frame = requestAnimationFrame(() => {
-        scrollToSection(pendingSection, 'smooth');
+        scrollToSection(pendingSection, true);
         setPendingSection(null);
       });
       return () => cancelAnimationFrame(frame);
     }
-  }, [currentPage, pendingSection]);
+  }, [currentPage, pendingSection, scrollToSection]);
 
   const handleNavigate = useCallback(
     (target: NavTarget) => {
@@ -106,22 +142,22 @@ export default function App() {
       if (action.nextPage !== currentPage) {
         setCurrentPage(action.nextPage);
         if (action.shouldScrollTop) {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          jumpToTop();
           setPendingSection(null);
         } else if (action.targetSection) {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          jumpToTop();
           setPendingSection(action.targetSection);
         }
         return;
       }
 
       if (action.shouldScrollTop) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToSection('home', true);
       } else if (action.targetSection) {
-        scrollToSection(action.targetSection, 'smooth');
+        scrollToSection(action.targetSection, true);
       }
     },
-    [currentPage]
+    [currentPage, jumpToTop, scrollToSection]
   );
 
   const handleOpenPeak = useCallback(() => {
@@ -130,8 +166,8 @@ export default function App() {
     }
     setPendingSection(null);
     setCurrentPage('peak');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    jumpToTop();
+  }, [jumpToTop]);
 
   const handleOpenSaTours = useCallback(() => {
     if (window.location.pathname !== SA_TOURS_PROJECT_PATH) {
@@ -139,8 +175,8 @@ export default function App() {
     }
     setPendingSection(null);
     setCurrentPage('sa-tours');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    jumpToTop();
+  }, [jumpToTop]);
 
   const handleOpenSeng = useCallback(() => {
     if (window.location.pathname !== SENG_PROJECT_PATH) {
@@ -148,8 +184,8 @@ export default function App() {
     }
     setPendingSection(null);
     setCurrentPage('seng');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    jumpToTop();
+  }, [jumpToTop]);
 
   const handleOpenTigerBalm = useCallback(() => {
     if (window.location.pathname !== TIGER_BALM_PROJECT_PATH) {
@@ -157,8 +193,8 @@ export default function App() {
     }
     setPendingSection(null);
     setCurrentPage('tiger-balm');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    jumpToTop();
+  }, [jumpToTop]);
 
   const handleOpenNdp = useCallback(() => {
     if (window.location.pathname !== NDP_PROJECT_PATH) {
@@ -166,8 +202,8 @@ export default function App() {
     }
     setPendingSection(null);
     setCurrentPage('ndp');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    jumpToTop();
+  }, [jumpToTop]);
 
   const handleOpenCpf = useCallback(() => {
     if (window.location.pathname !== CPF_PROJECT_PATH) {
@@ -175,8 +211,8 @@ export default function App() {
     }
     setPendingSection(null);
     setCurrentPage('cpf');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    jumpToTop();
+  }, [jumpToTop]);
 
   return (
     <div className="min-h-screen bg-[#252525] text-white">
