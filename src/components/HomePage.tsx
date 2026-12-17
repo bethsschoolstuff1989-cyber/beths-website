@@ -2,15 +2,33 @@ import {
   CONTACT_LINKS,
   HOME_SECTIONS,
   NAV_ITEMS,
+  NDP_CARD_HOTSPOTS,
+  NDP_PROJECT_PATH,
   NavTarget,
+  PEAK_CARD_HOTSPOTS,
+  PEAK_PROJECT_PATH,
   PORTFOLIO_CANVAS_WIDTH,
+  SA_TOURS_CARD_HOTSPOTS,
+  SA_TOURS_PROJECT_PATH,
+  SENG_CARD_HOTSPOTS,
+  SENG_PROJECT_PATH,
 } from '../utils/navigation';
 
 interface HomePageProps {
   onNavigate: (target: NavTarget) => void;
+  onOpenPeak: () => void;
+  onOpenNdp: () => void;
+  onOpenSaTours: () => void;
+  onOpenSeng: () => void;
 }
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage({
+  onNavigate,
+  onOpenPeak,
+  onOpenNdp,
+  onOpenSaTours,
+  onOpenSeng,
+}: HomePageProps) {
   return (
     <main className="portfolio-canvas relative w-full overflow-x-hidden bg-[#252525]">
       {/* Section 1: Landing Hero */}
@@ -50,6 +68,70 @@ export function HomePage({ onNavigate }: HomePageProps) {
           referrerPolicy="no-referrer"
           draggable={false}
           className="block w-full h-auto select-none"
+        />
+        {/* Clickable Peak Editorial Guide card */}
+        <a
+          href={PEAK_PROJECT_PATH}
+          aria-label="Open Peak Editorial Guide project"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenPeak();
+          }}
+          className="portfolio-card-link absolute cursor-pointer"
+          style={{
+            left: `${(PEAK_CARD_HOTSPOTS.featured.leftPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            top: `${(PEAK_CARD_HOTSPOTS.featured.topPx / HOME_SECTIONS.featured.height) * 100}%`,
+            width: `${(PEAK_CARD_HOTSPOTS.featured.widthPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            height: `${(PEAK_CARD_HOTSPOTS.featured.heightPx / HOME_SECTIONS.featured.height) * 100}%`,
+          }}
+        />
+        {/* Clickable National Day Parade 2026 card */}
+        <a
+          href={NDP_PROJECT_PATH}
+          aria-label="Open National Day Parade 2026 project"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenNdp();
+          }}
+          className="portfolio-card-link absolute cursor-pointer"
+          style={{
+            left: `${(NDP_CARD_HOTSPOTS.featured.leftPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            top: `${(NDP_CARD_HOTSPOTS.featured.topPx / HOME_SECTIONS.featured.height) * 100}%`,
+            width: `${(NDP_CARD_HOTSPOTS.featured.widthPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            height: `${(NDP_CARD_HOTSPOTS.featured.heightPx / HOME_SECTIONS.featured.height) * 100}%`,
+          }}
+        />
+        {/* Clickable Seng's OG Practice Website card */}
+        <a
+          href={SENG_PROJECT_PATH}
+          aria-label="Open Seng's OG Practice Website project"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenSeng();
+          }}
+          className="portfolio-card-link absolute cursor-pointer"
+          style={{
+            left: `${(SENG_CARD_HOTSPOTS.featured.leftPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            top: `${(SENG_CARD_HOTSPOTS.featured.topPx / HOME_SECTIONS.featured.height) * 100}%`,
+            width: `${(SENG_CARD_HOTSPOTS.featured.widthPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            height: `${(SENG_CARD_HOTSPOTS.featured.heightPx / HOME_SECTIONS.featured.height) * 100}%`,
+          }}
+        />
+        {/* Clickable SA Tours Social Media card */}
+        <a
+          href={SA_TOURS_PROJECT_PATH}
+          aria-label="Open SA Tours Social Media project"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenSaTours();
+          }}
+          className="portfolio-card-link absolute cursor-pointer"
+          style={{
+            left: `${(SA_TOURS_CARD_HOTSPOTS.featured.leftPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            top: `${(SA_TOURS_CARD_HOTSPOTS.featured.topPx / HOME_SECTIONS.featured.height) * 100}%`,
+            width: `${(SA_TOURS_CARD_HOTSPOTS.featured.widthPx / PORTFOLIO_CANVAS_WIDTH) * 100}%`,
+            height: `${(SA_TOURS_CARD_HOTSPOTS.featured.heightPx / HOME_SECTIONS.featured.height) * 100}%`,
+          }}
         />
         {/* Mask baked-in ALL PROJECTS text */}
         <div

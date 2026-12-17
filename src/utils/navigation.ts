@@ -1,4 +1,12 @@
-export type PortfolioPage = 'home' | 'projects';
+export type PortfolioPage =
+  | 'home'
+  | 'projects'
+  | 'peak'
+  | 'tiger-balm'
+  | 'ndp'
+  | 'sa-tours'
+  | 'seng'
+  | 'cpf';
 export type HomeSection = 'home' | 'featured' | 'about' | 'contact';
 export type NavTarget = 'home' | 'projects' | 'about' | 'contact';
 
@@ -30,6 +38,36 @@ export interface ContactLinkItem {
 }
 
 export const PORTFOLIO_CANVAS_WIDTH = 1920;
+export const PEAK_PROJECT_PATH = '/projects/peak-editorial-guide';
+export const TIGER_BALM_PROJECT_PATH = '/projects/tiger-balm-haw-par-villa';
+export const NDP_PROJECT_PATH = '/projects/national-day-parade-2026';
+export const SA_TOURS_PROJECT_PATH = '/projects/sa-tours-social-media';
+export const SENG_PROJECT_PATH = '/projects/sengs-og-practice-website';
+export const CPF_PROJECT_PATH = '/projects/cpf-scam-awareness';
+
+export const SENG_VIMEO_EMBED_URL =
+  'https://player.vimeo.com/video/1254926194?autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&playsinline=1';
+
+export const CPF_ABOUT_VIMEO_EMBED_URL =
+  'https://player.vimeo.com/video/1254954952?autopause=0&player_id=cpf-about&app_id=58479&autoplay=0&loop=1&playsinline=1';
+
+export const CPF_CAMPAIGN_VIMEO_EMBED_URL =
+  'https://player.vimeo.com/video/1254932244?autopause=0&player_id=cpf-campaign&app_id=58479&autoplay=0&loop=1&playsinline=1';
+
+export const TIGER_BALM_FLIPBOOK_EMBED_URL =
+  'https://heyzine.com/flip-book/3692bb2116.html';
+
+export const NDP_MOCKUP_VIMEO_EMBED_URL =
+  'https://player.vimeo.com/video/1254922693?autopause=0&player_id=ndp-mockup&app_id=58479&autoplay=0&muted=1&loop=1&playsinline=1';
+
+export const NDP_CUBOID_VIMEO_EMBED_URL =
+  'https://player.vimeo.com/video/1254913083?autopause=0&player_id=ndp-cuboid&app_id=58479&autoplay=1&muted=1&loop=1&playsinline=1';
+
+export const NDP_FASCIA_VIMEO_EMBED_URL =
+  'https://player.vimeo.com/video/1254913323?autopause=0&player_id=ndp-fascia&app_id=58479&autoplay=1&muted=1&loop=1&playsinline=1';
+
+export const NDP_CHAPTER2_VIMEO_EMBED_URL =
+  'https://player.vimeo.com/video/1254902874?autopause=0&player_id=ndp-chapter2&app_id=58479&autoplay=0&loop=1&playsinline=1';
 
 export const HOME_SECTIONS = {
   landing: {
@@ -67,6 +105,405 @@ export const ALL_PROJECTS_PAGE = {
   width: 1920,
   height: 2248,
   alt: 'All projects gallery spanning Editorial & Packaging, Photography, Motion & Multimedia, Motion & Campaign, Social Media Marketing, Digital / UI & UX, and Personal Works',
+} as const;
+
+export const PEAK_PROJECT_SECTIONS = [
+  {
+    id: 'peak-landing',
+    src: '/assets/aistudio/peak_landing_page_31cf4802.png',
+    width: 1920,
+    height: 1080,
+    alt: 'The Ultimate PEAK Survival Guide editorial and packaging design showcase',
+  },
+  {
+    id: 'peak-about',
+    src: '/assets/aistudio/peak_about_5f5cf92a.png',
+    width: 1920,
+    height: 966,
+    alt: 'About this project: PEAK survival guide photographed outdoors with packaging envelope',
+  },
+  {
+    id: 'peak-mockups',
+    src: '/assets/aistudio/peak_mockups_9e885154.png',
+    width: 1920,
+    height: 2998,
+    alt: 'PEAK survival guide booklet spreads, characters, gameplay, and Bingbong Airlines boarding pass',
+  },
+  {
+    id: 'peak-process',
+    src: '/assets/aistudio/peak_process_83a7c670.png',
+    width: 1920,
+    height: 720,
+    alt: 'Hand-rendered biome drawings for the PEAK editorial guide',
+  },
+  {
+    id: 'peak-footer',
+    src: '/assets/aistudio/peak_footer_fdcf938b.png',
+    width: 1920,
+    height: 2301,
+    alt: 'Manila envelope die-cut design, glossy cover finish details, and acknowledgements',
+  },
+] as const;
+
+export const TIGER_BALM_PROJECT_SECTIONS = [
+  {
+    id: 'tiger-balm-landing',
+    type: 'image' as const,
+    src: '/assets/aistudio/sphoto_landing_page_eeb00f94.png',
+    width: 1920,
+    height: 1080,
+    alt: 'Tiger Balm x Haw Par Villa photography and editorial publication showcase',
+  },
+  {
+    id: 'tiger-balm-flipbook',
+    type: 'iframe' as const,
+    src: TIGER_BALM_FLIPBOOK_EMBED_URL,
+    title: 'Tiger Balm x Haw Par Villa Editorial flipbook',
+  },
+  {
+    id: 'tiger-balm-about',
+    type: 'image' as const,
+    src: '/assets/aistudio/sphoto_about_607e89f7.png',
+    width: 1920,
+    height: 966,
+    alt: 'About this project: Tiger Balm and Haw Par Villa historical duality and editorial narrative',
+  },
+  {
+    id: 'tiger-balm-pics',
+    type: 'image' as const,
+    src: '/assets/aistudio/sphoto_pics_c8bfbf1b.png',
+    width: 1920,
+    height: 909,
+    alt: 'The shoot: Haw Par Villa photography contrasting serene sculptures and courts of hell exhibits',
+  },
+  {
+    id: 'tiger-balm-mockups',
+    type: 'image' as const,
+    src: '/assets/aistudio/sphoto_mockups_b706c306.png',
+    width: 1920,
+    height: 1697,
+    alt: 'Editorial spreads from The Gardens of Good and Evil highlighting The Promise of Peace',
+  },
+  {
+    id: 'tiger-balm-footer',
+    type: 'image' as const,
+    src: '/assets/aistudio/sphoto_footer_02e2d768.png',
+    width: 1920,
+    height: 1031,
+    alt: 'Haw Par Villa archway polaroid, The Price of Sin spread, and acknowledgements',
+  },
+] as const;
+
+export const NDP_PROJECT_SECTIONS = [
+  {
+    id: 'ndp-landing',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_landing_page_ab2da112.png',
+    width: 1920,
+    height: 1080,
+    alt: 'National Day Parade 2026 Chapter 2 motion and multimedia showcase',
+  },
+  {
+    id: 'ndp-about',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_about_d4784ab9.png',
+    width: 1920,
+    height: 966,
+    alt: "About this project: Singapore's National Day Parade 2026 Chapter 2 Go Beyond the Ordinary",
+  },
+  {
+    id: 'ndp-moodboard',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_moodboard_02adbbf1.png',
+    width: 1920,
+    height: 764,
+    alt: 'Rasa Sayang moodboard exploring tactile grain textures, forest greens, and modern cultural motifs',
+  },
+  {
+    id: 'ndp-concept',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_concept_43ffdba5.png',
+    width: 1920,
+    height: 931,
+    alt: 'Rasa Sayang motion concept illustrations and LED screen storyboard frames',
+  },
+  {
+    id: 'ndp-mockup-video',
+    type: 'vimeo' as const,
+    src: NDP_MOCKUP_VIMEO_EMBED_URL,
+    title: 'ndp mockup',
+    paddingClass: 'pt-[40.52%]',
+    mode: 'scroll-muted' as const,
+  },
+  {
+    id: 'ndp-cuboid-video',
+    type: 'vimeo' as const,
+    src: NDP_CUBOID_VIMEO_EMBED_URL,
+    title: 'rasa sayang cuboid motion test',
+    paddingClass: 'pt-[15.56%]',
+    mode: 'autoplay-muted' as const,
+  },
+  {
+    id: 'ndp-fascia-video',
+    type: 'vimeo' as const,
+    src: NDP_FASCIA_VIMEO_EMBED_URL,
+    title: 'rasa sayang fascia motion test',
+    paddingClass: 'pt-[6.58%]',
+    mode: 'autoplay-muted' as const,
+  },
+  {
+    id: 'ndp-final-iterations',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_final_iterations_a23c62bc.png',
+    width: 1920,
+    height: 907,
+    alt: 'Final visual direction for Rasa Sayang cuboid and fascia LED canvas',
+  },
+  {
+    id: 'ndp-phototaking',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_phototaking_aa994d8f.png',
+    width: 1920,
+    height: 1058,
+    alt: "The People's Parade featured everyday Singaporean profile photoshoot",
+  },
+  {
+    id: 'ndp-photos',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_photos_3a6010f3.png',
+    width: 1920,
+    height: 1118,
+    alt: 'Live stadium performance photos of National Day Parade 2026 Rasa Sayang visuals',
+  },
+  {
+    id: 'ndp-chapter2-video',
+    type: 'vimeo' as const,
+    src: NDP_CHAPTER2_VIMEO_EMBED_URL,
+    title: 'NDP 2026 CHAPTER 2',
+    paddingClass: 'pt-[56.25%]',
+    mode: 'scroll-audio' as const,
+  },
+  {
+    id: 'ndp-footer',
+    type: 'image' as const,
+    src: '/assets/aistudio/ndp_footer_5faf88fb.png',
+    width: 1920,
+    height: 1194,
+    alt: 'National Day Parade 2026 acknowledgements, behind-the-scenes portrait, and Pledge 60 photo',
+  },
+] as const;
+
+export const SA_TOURS_PROJECT_SECTIONS = [
+  {
+    id: 'sa-landing',
+    type: 'image' as const,
+    src: '/assets/aistudio/sa_tours_landing_page_0c0f6b27.png',
+    width: 1920,
+    height: 1080,
+    alt: "SA Tours Social Media Marketing showcase with MeiMei's Travel Journal Instagram feed",
+  },
+  {
+    id: 'sa-about',
+    type: 'image' as const,
+    src: '/assets/aistudio/sa_about_910c507d.png',
+    width: 1920,
+    height: 1865,
+    alt: 'SA Tours omnichannel integration app screens and project overview',
+  },
+  {
+    id: 'sa-blindboxes',
+    type: 'image' as const,
+    src: '/assets/aistudio/sm_blindboxes_393e66e2.png',
+    width: 1920,
+    height: 1756,
+    alt: "MeiMei's Travel Journal user engagement blind boxes and plush keychain designs",
+  },
+  {
+    id: 'sa-stories',
+    type: 'video' as const,
+    src: '/assets/aistudio/sa_tours_stories_b44c68e0.mp4',
+    width: 1920,
+    height: 720,
+    alt: 'SA Tours Instagram Stories animations featuring travel fair countdowns and MeiMei blind box previews',
+  },
+  {
+    id: 'sa-footer',
+    type: 'image' as const,
+    src: '/assets/aistudio/sa_footer_48140097.png',
+    width: 1920,
+    height: 1181,
+    alt: "MeiMei's Travel Journal photo frame showcase and acknowledgements",
+  },
+] as const;
+
+export const SENG_PROJECT_SECTIONS = [
+  {
+    id: 'seng-landing',
+    type: 'image' as const,
+    src: '/assets/aistudio/intern_landing_page_2444c9c5.png',
+    width: 1920,
+    height: 1080,
+    alt: "Seng's OG Practice website UI/UX design showcase on laptop and mobile",
+  },
+  {
+    id: 'seng-about',
+    type: 'image' as const,
+    src: '/assets/aistudio/seng_about_cfcc9aae.png',
+    width: 1920,
+    height: 966,
+    alt: "About Seng's OG Practice web design internship project at Elves Lab",
+  },
+  {
+    id: 'seng-layout',
+    type: 'image' as const,
+    src: '/assets/aistudio/seng_layout_0d5c2174.png',
+    width: 1920,
+    height: 1302,
+    alt: "Modular mobile and desktop layouts for Seng's OG Practice treatment pages",
+  },
+  {
+    id: 'seng-walkthrough',
+    type: 'vimeo' as const,
+    src: SENG_VIMEO_EMBED_URL,
+    title: 'seng clinic walkthrough',
+  },
+  {
+    id: 'seng-footer',
+    type: 'image' as const,
+    src: '/assets/aistudio/seng_footer_489f9f68.png',
+    width: 1920,
+    height: 2515,
+    alt: "Design aesthetics, responsive subpages, and acknowledgements for Seng's OG Practice",
+  },
+] as const;
+
+export const CPF_PROJECT_SECTIONS = [
+  {
+    id: 'cpf-landing',
+    type: 'image' as const,
+    src: '/assets/aistudio/cpf_landing_page_56cdf130.png',
+    width: 1920,
+    height: 1080,
+    alt: 'CPF Beat the Scam with Ollie motion and campaign design showcase',
+  },
+  {
+    id: 'cpf-about-video',
+    type: 'vimeo' as const,
+    src: CPF_ABOUT_VIMEO_EMBED_URL,
+    title: 'cpf about',
+    paddingClass: 'pt-[50.31%]',
+    preferAudio: true,
+  },
+  {
+    id: 'cpf-character-sheet',
+    type: 'image' as const,
+    src: '/assets/aistudio/cpf_character_sheet_2cf3ec6e.png',
+    width: 1920,
+    height: 1211,
+    alt: "Ollie Otter character sheet and turnaround design for CPF scam awareness",
+  },
+  {
+    id: 'cpf-campaign-video',
+    type: 'vimeo' as const,
+    src: CPF_CAMPAIGN_VIMEO_EMBED_URL,
+    title: 'CPF Beat The Scam With Ollie Campaign Video',
+    paddingClass: 'pt-[56.25%]',
+    preferAudio: true,
+  },
+  {
+    id: 'cpf-mockups',
+    type: 'image' as const,
+    src: '/assets/aistudio/mockups_35ca0104.png',
+    width: 1920,
+    height: 1346,
+    alt: 'Beat the Scam with Ollie heartland roadshow mockups at Tampines Hub and Heartbeat@Bedok',
+  },
+  {
+    id: 'cpf-footer',
+    type: 'image' as const,
+    src: '/assets/aistudio/cpf_footer_9e5bb5ee.png',
+    width: 1920,
+    height: 1067,
+    alt: 'CPF scam awareness acknowledgements and Ollie Otter stop, check, verify illustration',
+  },
+] as const;
+
+export const PEAK_CARD_HOTSPOTS = {
+  featured: {
+    leftPx: 614,
+    topPx: 73,
+    widthPx: 548,
+    heightPx: 422,
+  },
+  allProjects: {
+    leftPx: 101,
+    topPx: 440,
+    widthPx: 548,
+    heightPx: 422,
+  },
+} as const;
+
+export const SA_TOURS_CARD_HOTSPOTS = {
+  featured: {
+    leftPx: 1274,
+    topPx: 562,
+    widthPx: 548,
+    heightPx: 422,
+  },
+  allProjects: {
+    leftPx: 681,
+    topPx: 1055,
+    widthPx: 548,
+    heightPx: 422,
+  },
+} as const;
+
+export const SENG_CARD_HOTSPOTS = {
+  featured: {
+    leftPx: 614,
+    topPx: 562,
+    widthPx: 548,
+    heightPx: 422,
+  },
+  allProjects: {
+    leftPx: 1259,
+    topPx: 1055,
+    widthPx: 548,
+    heightPx: 422,
+  },
+} as const;
+
+export const TIGER_BALM_CARD_HOTSPOTS = {
+  allProjects: {
+    leftPx: 681,
+    topPx: 440,
+    widthPx: 548,
+    heightPx: 422,
+  },
+} as const;
+
+export const NDP_CARD_HOTSPOTS = {
+  featured: {
+    leftPx: 1274,
+    topPx: 73,
+    widthPx: 548,
+    heightPx: 422,
+  },
+  allProjects: {
+    leftPx: 1259,
+    topPx: 440,
+    widthPx: 548,
+    heightPx: 422,
+  },
+} as const;
+
+export const CPF_CARD_HOTSPOTS = {
+  allProjects: {
+    leftPx: 101,
+    topPx: 1055,
+    widthPx: 548,
+    heightPx: 422,
+  },
 } as const;
 
 export const NAV_ITEMS: ReadonlyArray<{
@@ -147,6 +584,30 @@ export function isNavbarScrolled(scrollY: number): boolean {
 export function parseLocationState(pathname: string, hash: string): LocationState {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const normalizedHash = hash.replace(/^#/, '').toLowerCase();
+
+  if (normalizedPath === PEAK_PROJECT_PATH) {
+    return { page: 'peak', section: null };
+  }
+
+  if (normalizedPath === TIGER_BALM_PROJECT_PATH) {
+    return { page: 'tiger-balm', section: null };
+  }
+
+  if (normalizedPath === NDP_PROJECT_PATH) {
+    return { page: 'ndp', section: null };
+  }
+
+  if (normalizedPath === SA_TOURS_PROJECT_PATH) {
+    return { page: 'sa-tours', section: null };
+  }
+
+  if (normalizedPath === SENG_PROJECT_PATH) {
+    return { page: 'seng', section: null };
+  }
+
+  if (normalizedPath === CPF_PROJECT_PATH) {
+    return { page: 'cpf', section: null };
+  }
 
   if (normalizedPath === '/projects' || normalizedHash === 'projects') {
     return { page: 'projects', section: null };
